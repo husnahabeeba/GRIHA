@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | GRIHA</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/product.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">GRIHA</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-link">
+                    Cart (<span id="cart-count">0</span>)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container product-container">
+        <div class="product-gallery">
+            <img id="main-image" src="" alt="Product Image">
+        </div>
+
+        <div class="product-details">
+            <span class="category-tag" id="product-category">Category</span>
+            <h1 id="product-name">Product Name</h1>
+            <p class="price" id="product-price">₹0</p>
+
+            <p class="description" id="product-description">
+                Loading product details...
+            </p>
+
+            <div class="actions">
+                <button id="add-to-cart-btn" class="btn btn-primary">Add to Cart</button>
+            </div>
+
+            <div class="extra-info">
+                <p><strong>Material:</strong> Premium Finish</p>
+                <p><strong>Shipping:</strong> Free delivery on orders above ₹1999</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { products } from './scripts/products.js';
+        import './scripts/main.js';
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = parseInt(params.get('id'));
+        const product = products.find(p => p.id === productId);
+
+        if (product) {
+            document.title = `${product.name} | GRIHA`;
+            document.getElementById('main-image').src = product.image;
+            document.getElementById('product-name').innerText = product.name;
+            document.getElementById('product-price').innerText = `₹${product.price.toLocaleString()}`;
+            document.getElementById('product-description').innerText = product.description;
+            document.getElementById('product-category').innerText = product.category;
+
+            document.getElementById('add-to-cart-btn').onclick = () => {
+                window.addToCart(product.id);
+            }
+        } else {
+            document.querySelector('.product-container').innerHTML = '<h2>Product not found</h2><a href="shop.html">Back to Shop</a>';
+        }
+    </script>
+</body>
+
+</html>

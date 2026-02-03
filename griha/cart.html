@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | GRIHA</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/cart.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">GRIHA</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cart-container">
+        <h1>Your Shopping Cart</h1>
+
+        <div class="cart-layout">
+            <div class="cart-items" id="cart-items">
+                <!-- Items injected here -->
+                <p>Your cart is empty.</p>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total">₹0</span>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="alert('Checkout functionality coming soon!')">Proceed
+                    to Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import './scripts/main.js'; // Just for keeping state consistent if needed
+
+        const cart = JSON.parse(localStorage.getItem('griha_cart')) || [];
+        const itemsContainer = document.getElementById('cart-items');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalEl = document.getElementById('total');
+
+        if (cart.length > 0) {
+            itemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="item-info">
+                        <h4>${item.name}</h4>
+                        <p>₹${item.price.toLocaleString()}</p>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            subtotalEl.innerText = `₹${total.toLocaleString()}`;
+            totalEl.innerText = `₹${total.toLocaleString()}`;
+        }
+
+        window.removeItem = (index) => {
+            cart.splice(index, 1);
+            localStorage.setItem('griha_cart', JSON.stringify(cart));
+            window.location.reload();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+:root {
+  /* Colors */
+  --color-primary: #2C3E50; /* Deep Charcoal Blue */
+  --color-secondary: #E0C097; /* Soft Gold/Beige */
+  --color-accent: #B8860B; /* Dark Goldenrod */
+  --color-background: #FAFAF9; /* Warm Off-white */
+  --color-surface: #FFFFFF;
+  --color-text-main: #1A1A1A;
+  --color-text-muted: #666666;
+  --color-border: #E5E5E5;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Outfit', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Layout */
+  --container-width: 1200px;
+  --header-height: 80px;
+
+  /* Shadows & Radius */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
